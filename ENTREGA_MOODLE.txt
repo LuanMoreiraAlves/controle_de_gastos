@@ -5,4 +5,4 @@ Integrantes do grupo:
 1. Luan Moreira Alves
 
 Repositorio GitHub:
-<COLAR AQUI O LINK DO REPOSITORIO>
+https://github.com/LuanMoreiraAlves/controle_de_gastos
