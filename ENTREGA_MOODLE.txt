@@ -1,8 +1,0 @@
-Trabalho Final de Sistemas Moveis - P2
-Aplicativo: Controle de Gastos (Flutter)
-
-Integrantes do grupo:
-1. Luan Moreira Alves
-
-Repositorio GitHub:
-https://github.com/LuanMoreiraAlves/controle_de_gastos

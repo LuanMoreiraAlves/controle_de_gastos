@@ -1,23 +1,59 @@
 # Controle de Gastos
 
-Aplicativo Flutter de controle de gastos pessoais. Permite cadastrar receitas e
-despesas por categoria, visualizar o saldo, o total de receitas/despesas e a
-distribuição dos gastos em um gráfico de pizza. Os dados são persistidos em
-banco de dados local (SQLite via `sqflite`).
+App Flutter de finanças pessoais. Você cadastra receitas e despesas por categoria, acompanha o saldo e vê num gráfico de pizza para onde o dinheiro está indo. Os dados ficam salvos no próprio aparelho, em SQLite.
 
-## Requisitos atendidos (Trabalho P2)
+<p align="center">
+  <img src="docs/prints/resumo.png" width="250" alt="Aba Resumo: saldo, receitas, despesas e gráfico de despesas por categoria">
+  <img src="docs/prints/transacoes.png" width="250" alt="Aba Transações: lista de receitas e despesas">
+  <img src="docs/prints/nova-transacao.png" width="250" alt="Formulário de nova transação">
+</p>
+<p align="center"><sub>Telas com dados de exemplo.</sub></p>
 
-- **Navegação entre telas (3+) com passagem de parâmetros**: Resumo, Transações,
-  Nova Transação e Detalhe da Transação. A tela de detalhe recebe o objeto
-  `Transacao` por parâmetro (`Navigator.push`).
-- **Banco de dados local**: SQLite com `sqflite`, operações CRUD em
-  `data_access_object.dart`.
-- **Componentes com estado (Stateful)**: `TelaPrincipal` e `TelaNovaTransacao`.
-- **Componente de navegação**: `BottomNavigationBar` no `Scaffold`
-  (abas Resumo/Transações). Também há animação com `AnimatedContainer` no
-  cartão de saldo.
-- **Biblioteca do pub.dev**: `fl_chart` (gráfico de pizza) e `intl`
-  (formatação de moeda e data) — nenhuma é de banco de dados ou API.
-- **Componentes em arquivos separados com parâmetros**: `CartaoSaldo`,
-  `ItemTransacao` e `GraficoCategorias`.
+## Funcionalidades
 
+- **Resumo:** saldo atual, total de receitas e de despesas, com animação no cartão de saldo
+- **Gráfico de despesas por categoria** (fl_chart)
+- **Lista de transações** com tela de detalhe de cada uma
+- **Cadastro e exclusão** de receitas e despesas, com categoria, valor e data
+- Valores e datas no formato brasileiro (R$, dd/mm/aaaa)
+
+## Stack
+
+- Flutter e Dart 3
+- [sqflite](https://pub.dev/packages/sqflite) para persistência local em SQLite
+- [fl_chart](https://pub.dev/packages/fl_chart) para os gráficos
+- [intl](https://pub.dev/packages/intl) para moeda e datas
+
+## Estrutura
+
+```text
+lib/
+├── main.dart                     # ponto de entrada
+├── controle_gastos_app.dart      # MaterialApp e tema
+├── tela_principal.dart           # estado central + BottomNavigationBar
+├── tela_resumo.dart              # aba de resumo (saldo + gráfico)
+├── tela_transacoes.dart          # aba com a lista de transações
+├── tela_nova_transacao.dart      # formulário de cadastro
+├── tela_detalhe_transacao.dart   # detalhe de uma transação
+├── cartao_saldo.dart             # componente do saldo
+├── grafico_categorias.dart       # gráfico de pizza por categoria
+├── item_transacao.dart           # item da lista
+├── transacao.dart                # modelo
+├── data_access_object.dart       # acesso ao SQLite (CRUD)
+└── formato.dart                  # formatação de moeda e data
+```
+
+## Como rodar
+
+Pré-requisito: [Flutter](https://docs.flutter.dev/get-started/install) instalado.
+
+```bash
+flutter pub get
+flutter run
+```
+
+Roda em Android e iOS. O sqflite não funciona na web.
+
+---
+
+Projeto feito para a disciplina de Sistemas Móveis do curso de Análise e Desenvolvimento de Sistemas (Unimar).
